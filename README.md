@@ -1,34 +1,55 @@
-# Zahra Qorbany — Interactive 3D Developer Portfolio
+# Zahra Qorbany — Four Worlds, One Mind
 
-Full-stack software engineer portfolio built with **React 19**, **TypeScript**, **Tailwind CSS v4**, **Motion**, **Three.js / WebGL**, **Vite 6**, **Vitest**, **Playwright**, **GitHub Actions**, and a bilingual **OpenAI API + Vercel AI SDK + RAG** portfolio companion.
-
-Set inside a Westworld-inspired robotics laboratory (`DELOS`), visitors can explore the full 3D environment—with studio lighting, robotic arms, curved holographic displays, bloom, and depth-of-field—and open five interactive modules: **Profile**, **Projects**, **Tech Stack**, **About & Contact**, and **Ask Zahra's AI**.
+Interactive 3D portfolio built around a custom Blender character rig and four live creative worlds: **Programming**, **Marketing**, **Graphic & UI/UX**, and **Video & 3D**.
 
 ## Stack
 
-- **Core Interface:** React 19, Next.js (concepts), TypeScript, Tailwind CSS v4
-- **Creative Experience:** Three.js / WebGL, GSAP, Motion, Rive, Blender
-- **Engineering:** Vite 6, GitHub Actions CI/CD, Playwright E2E, Vitest unit tests, Lighthouse performance discipline
-- **Intelligence:** OpenAI API, Vercel AI SDK (`api/chat.ts`), and grounded bilingual RAG (`src/lib/aiAssistant.ts`)
+**Core**
+- Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4
 
-## Hybrid AI Assistant (`Ask Zahra's AI`)
+**Creative & 3D**
+- Three.js (WebGL2, custom studio PMREM lighting, gaze & lid rig)
+- GSAP + Motion (scroll choreography & GPU opacity dissolve intro)
+- Blender (`.glb` protagonist asset in `public/models/zahra-head.glb`)
+- Rive (`@rive-app/react-canvas` micro-interaction slot)
 
-- **Works everywhere out of the box:** On static hosts like GitHub Pages, the assistant runs a fast, grounded bilingual (English & Persian) local RAG engine with clickable citations and in-app navigation shortcuts.
-- **Live OpenAI streaming on Vercel:** Deploy to Vercel and add `OPENAI_API_KEY` in project environment variables to activate live streaming via `api/chat.ts` (powered by **Vercel AI SDK** + `gpt-4o-mini` + RAG context injection).
+**Engineering & QA**
+- Vite + Vitest (unit tests for choreography & world registry)
+- Playwright (desktop & mobile E2E checks)
+- Lighthouse CI & GitHub Actions workflow (`.github/workflows/ci.yml`)
 
-## Local Development & Verification
+## Local Development
 
 ```bash
 npm install
-npm run dev       # Start Vite dev server
-npm run test      # Run Vitest unit tests
-npm run build     # Type-check + production bundle
-npm run preview   # Preview production build locally
+npm run dev
 ```
 
-Optional Playwright end-to-end tests:
+Open `http://localhost:3000`.
+
+## Quality Checks
 
 ```bash
-npx playwright install chromium
+npm run typecheck
+npm test
+npm run build
 npm run test:e2e
+```
+
+## Project Structure
+
+```text
+├── .github/workflows/ci.yml   # Typecheck, Vitest, Build, Playwright & Lighthouse CI
+├── docs/blender-pipeline.md   # Blender rig & WebGL optimization notes
+├── public/
+│   ├── experience.html        # Self-contained WebGL + GSAP interactive stage
+│   └── models/zahra-head.glb  # Exported Blender protagonist model
+├── src/
+│   ├── app/                   # Next.js App Router entry & metadata
+│   ├── components/            # PortfolioStage (Motion) & RiveBadge
+│   ├── hooks/                 # useScrollChoreography
+│   └── lib/                   # Typed worlds registry, scene config & easing math
+└── tests/
+    ├── unit/                  # Vitest specs
+    └── e2e/                   # Playwright desktop + mobile specs
 ```
