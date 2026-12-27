@@ -2,11 +2,18 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ZAHRA QORBANY — Four Worlds, One Mind",
+  title: "ZQ",
   description:
     "Interactive 3D portfolio by Zahra Qorbany: Programming, Marketing, Graphic & UI/UX, and Video & 3D Motion.",
+  icons: {
+    icon: [
+      { url: "/favicon.png", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: "/favicon.png",
+  },
   openGraph: {
-    title: "ZAHRA QORBANY — Four Worlds, One Mind",
+    title: "ZQ",
     description: "Four interactive creative worlds inside one 3D WebGL stage.",
     type: "website",
   },
