@@ -12,7 +12,6 @@ export const PortfolioStage = memo(function PortfolioStage({ onReady }: Portfoli
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const [shouldMountStage, setShouldMountStage] = useState(false);
 
-  // Mount iframe immediately after first paint
   useEffect(() => {
     let cancelled = false;
     const raf = requestAnimationFrame(() => {
@@ -24,7 +23,6 @@ export const PortfolioStage = memo(function PortfolioStage({ onReady }: Portfoli
     };
   }, []);
 
-  // Reveal iframe as soon as the early preloader inside experience.html paints
   useEffect(() => {
     const onMsg = (ev: MessageEvent) => {
       if (ev.data && ev.data.type === "zq:loader-ready") {
@@ -35,7 +33,6 @@ export const PortfolioStage = memo(function PortfolioStage({ onReady }: Portfoli
     return () => window.removeEventListener("message", onMsg);
   }, [onReady]);
 
-  // Pause WebGL rendering whenever the canvas host is off-screen or the tab is hidden.
   useEffect(() => {
     if (!shouldMountStage) return;
     const el = containerRef.current;

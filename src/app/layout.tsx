@@ -6,8 +6,8 @@ export const metadata: Metadata = {
   description:
     "Interactive 3D portfolio by Zahra Qorbany: Programming, Marketing, Graphic & UI/UX, and Video & 3D Motion.",
   icons: {
-    icon: [{ url: "/favicon.svg?v=4", type: "image/svg+xml" }],
-    shortcut: "/favicon.svg?v=4",
+    icon: [{ url: "/favicon.svg?v=5", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg?v=5",
   },
   openGraph: {
     title: "ZQ",
