@@ -1,21 +1,28 @@
 "use client";
 
-import { useRive } from "@rive-app/react-canvas";
+import dynamic from "next/dynamic";
+import { memo } from "react";
 
 interface RiveBadgeProps {
   src?: string;
   label?: string;
 }
 
-/**
- * Optional Rive micro-animation slot. Falls back cleanly to a static vector dot
- * when no .riv file is supplied.
- */
-export function RiveBadge({ src, label = "3D LIVE" }: RiveBadgeProps) {
-  const { RiveComponent } = useRive(
-    src ? { src, autoplay: true } : { autoplay: false }
-  );
+const DynamicRiveCanvas = dynamic(
+  async () => {
+    const { useRive } = await import("@rive-app/react-canvas");
+    return function RiveCanvas({ src }: { src: string }) {
+      const { RiveComponent } = useRive({ src, autoplay: true });
+      return <RiveComponent />;
+    };
+  },
+  { ssr: false }
+);
 
+export const RiveBadge = memo(function RiveBadge({
+  src,
+  label = "3D LIVE",
+}: RiveBadgeProps) {
   if (!src) {
     return (
       <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] uppercase text-ink/70">
@@ -28,8 +35,8 @@ export function RiveBadge({ src, label = "3D LIVE" }: RiveBadgeProps) {
   return (
     <span className="inline-flex items-center gap-1.5" aria-label={label}>
       <span className="h-4 w-4">
-        <RiveComponent />
+        <DynamicRiveCanvas src={src} />
       </span>
     </span>
   );
-}
+});

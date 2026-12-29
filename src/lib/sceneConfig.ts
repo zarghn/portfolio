@@ -8,6 +8,7 @@ export const SCENE_CONFIG = {
   },
   renderer: {
     maxDpr: 1.5,
+    mobileMaxDpr: 1.25,
     toneMappingExposure: 0.96,
   },
   // Unified damping rates so the head lid, 4 emerging worlds, and section travel stay in lockstep.
