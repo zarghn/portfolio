@@ -22,7 +22,7 @@ export const WORLDS: WorldConfig[] = [
     status: "live",
     ctaLabel: { en: "OPEN LIVE PORTFOLIO ↗", fa: "مشاهده پورتفولیوی زنده ↖" },
     accent: "#C8211B",
-    url: "Developer_lab_westworld_v22 (1).html",
+    url: "https://developer.zarghn.workers.dev/",
   },
   {
     id: "world-2",
@@ -33,7 +33,7 @@ export const WORLDS: WorldConfig[] = [
     status: "live",
     ctaLabel: { en: "OPEN LIVE PORTFOLIO ↗", fa: "مشاهده پورتفولیوی زنده ↖" },
     accent: "#1F5E4B",
-    url: "Refinement Floor (17).html",
+    url: "https://marketing.zarghn.workers.dev/",
   },
   {
     id: "world-3",
@@ -44,7 +44,7 @@ export const WORLDS: WorldConfig[] = [
     status: "live",
     ctaLabel: { en: "OPEN LIVE PORTFOLIO ↗", fa: "مشاهده پورتفولیوی زنده ↖" },
     accent: "#4E1621",
-    url: "",
+    url: "https://graphic.zarghn.workers.dev/",
   },
   {
     id: "world-4",
@@ -55,6 +55,6 @@ export const WORLDS: WorldConfig[] = [
     status: "live",
     ctaLabel: { en: "OPEN LIVE PORTFOLIO ↗", fa: "مشاهده پورتفولیوی زنده ↖" },
     accent: "#C8211B",
-    url: "",
+    url: "https://video.zarghn.workers.dev/",
   },
 ];
