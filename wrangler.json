@@ -1,7 +1,1 @@
-{
-  "name": "portfolio",
-  "compatibility_date": "2025-12-01",
-  "assets": {
-    "directory": "./out"
-  }
-}
+{"name":"portfolio","compatibility_date":"2025-12-01","assets":{"directory":"./out"}}
