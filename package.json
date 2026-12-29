@@ -4,15 +4,19 @@
   "private": true,
   "description": "Four Worlds, One Mind — interactive 3D creative portfolio built with Next.js, Three.js, GSAP & Motion.",
   "scripts": {
-    "dev": "next dev --turbopack",
     "build": "next build",
+    "dev": "next dev --turbopack",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "audit:lh": "lhci autorun"
+    "audit:lh": "lhci autorun",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
     "@rive-app/react-canvas": "^4.21.0",
@@ -26,6 +30,7 @@
   },
   "devDependencies": {
     "@lhci/cli": "^0.14.0",
+    "@opennextjs/cloudflare": "^1.21.2",
     "@playwright/test": "^1.51.0",
     "@tailwindcss/postcss": "^4.0.9",
     "@types/node": "^22.13.5",
@@ -36,6 +41,7 @@
     "tailwindcss": "^4.0.9",
     "typescript": "^5.8.2",
     "vite": "^6.2.0",
-    "vitest": "^3.0.7"
+    "vitest": "^3.0.7",
+    "wrangler": "^4.177.0"
   }
 }
